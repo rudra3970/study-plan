@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Advanced AI Study Schedule Engine</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* ==========================================================================
+       ADVANCED CUSTOM CSS ARCHITECTURE
+       ========================================================================== */
+    :root {
+      --bg-gradient: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #0f172a 60%, #020617 100%);
+      --glass-bg: rgba(15, 23, 42, 0.65);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --glow-color: rgba(99, 102, 241, 0.25);
+    }
+
+    .light {
+      --bg-gradient: radial-gradient(circle at 50% 0%, #e0e7ff 0%, #f1f5f9 60%, #f8fafc 100%);
+      --glass-bg: rgba(255, 255, 255, 0.75);
+      --glass-border: rgba(0, 0, 0, 0.08);
+      --glow-color: rgba(99, 102, 241, 0.15);
+    }
+
+    body {
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      transition: background 0.5s ease;
+    }
+
+    /* Advanced Glassmorphism Layering */
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    }
+
+    /* CSS3 GPU-Accelerated Animations */
+    @keyframes subtleGlow {
+      0%, 100% { filter: drop-shadow(0 0 15px var(--glow-color)); }
+      50% { filter: drop-shadow(0 0 35px var(--glow-color)); }
+    }
+
+    .glow-animation {
+      animation: subtleGlow 6s ease-in-out infinite;
+    }
+
+    /* Animated Gradient Borders */
+    .gradient-border-wrap {
+      position: relative;
+      border-radius: 1rem;
+      background: linear-gradient(60deg, #6366f1, #a855f7, #ec4899);
+      padding: 1px;
+    }
+
+    /* Advanced Drag & Drop CSS */
+    .draggable-card {
+      cursor: grab;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .draggable-card:active {
+      cursor: grabbing;
+      transform: scale(1.02);
+    }
+
+    .dragging {
+      opacity: 0.4;
+      border: 2px dashed #6366f1 !important;
+    }
+
+    /* CSS Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.4); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(99, 102, 241, 0.8); }
+
+    /* Animated Entry CSS */
+    .fade-in-up {
+      animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="text-slate-900 dark:text-slate-100 min-h-screen py-10 px-4 font-sans selection:bg-indigo-500 selection:text-white">
+
+  <div class="max-w-5xl mx-auto space-y-8">
+
+    <header class="flex justify-between items-center glass-panel p-4 rounded-2xl">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center text-white font-extrabold text-xl shadow-lg shadow-indigo-500/30">
+          S
+        </div>
+        <div>
+          <h1 class="text-lg font-bold tracking-tight">Study Matrix Pro</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Advanced AI Schedule Architect</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button id="themeToggleBtn" class="p-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors text-sm">
+          🌙 / ☀️
+        </button>
+        <button id="resetStorageBtn" class="px-3 py-2 rounded-xl text-xs font-semibold text-rose-500 bg-rose-500/10 hover:bg-rose-500/20 transition-colors">
+          Reset Saved Data
+        </button>
+      </div>
+    </header>
+
+    <div class="gradient-border-wrap glow-animation">
+      <div class="glass-panel p-8 rounded-[0.95rem] space-y-6">
+        <h2 class="text-xl font-extrabold tracking-tight flex items-center gap-2">
+          <svg class="w-5 h-5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+          Configure Learning Engine
+        </h2>
+
+        <form id="plannerForm" class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-2">
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Exam Date</label>
+              <input type="date" id="examDate" required class="w-full bg-slate-100 dark:bg-slate-900/90 border border-slate-300 dark:border-slate-700 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all">
+            </div>
+            <div class="space-y-2">
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Daily Study Hours</label>
+              <input type="number" id="dailyHours" min="1" max="16" value="4" required class="w-full bg-slate-100 dark:bg-slate-900/90 border border-slate-300 dark:border-slate-700 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all">
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Syllabus Topics <span class="text-indigo-500 font-normal">(Add <code class="bg-indigo-500/10 px-1 py-0.5 rounded text-xs">[Weak]</code> to prioritize)</span>
+            </label>
+            <textarea id="topics" rows="4" required placeholder="Data Structures & Algorithms [Weak]&#10;System Design Basics&#10;Database Optimization [Weak]" class="w-full bg-slate-100 dark:bg-slate-900/90 border border-slate-300 dark:border-slate-700 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"></textarea>
+          </div>
+
+          <button type="submit" class="w-full bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:opacity-95 text-white font-bold py-4 rounded-xl shadow-lg shadow-indigo-500/25 transition-all transform active:scale-[0.99] flex justify-center items-center gap-2">
+            <span>Generate Adaptive Schedule</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div id="outputContainer" class="hidden space-y-6">
+      
+      <div class="glass-panel p-6 rounded-2xl flex flex-col md:flex-row justify-between items-center gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-500">Plan Metrics</span>
+          <p id="summaryText" class="text-sm font-medium mt-0.5 text-slate-600 dark:text-slate-300"></p>
+        </div>
+        
+        <div class="flex gap-2 bg-slate-200/50 dark:bg-slate-800/50 p-1 rounded-xl border border-slate-300 dark:border-slate-700">
+          <button data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition-all">All Days</button>
+          <button data-filter="weak" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-indigo-500 transition-all">Weak Areas</button>
+          <button data-filter="revision" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-indigo-500 transition-all">Revision Days</button>
+        </div>
+      </div>
+
+      <div id="scheduleTimeline" class="space-y-4">
+        </div>
+    </div>
+
+  </div>
+
+  <script>
+    /**
+     * ADVANCED JS ARCHITECTURE:
+     * - OOP State Management
+     * - Drag & Drop API Logic
+     * - LocalStorage Synchronization
+     * - Dynamic DOM Filtering & Rendering
+     */
+    class StudyPlannerApp {
+      constructor() {
+        this.state = {
+          theme: localStorage.getItem('theme') || 'dark',
+          scheduleData: JSON.parse(localStorage.getItem('savedSchedule')) || null,
+          currentFilter: 'all'
+        };
+
+        this.initDOM();
+        this.bindEvents();
+        this.applyTheme();
+        
+        // Auto-load previous session
+        if (this.state.scheduleData) {
+          this.renderSchedule(this.state.scheduleData);
+        }
+      }
+
+      initDOM() {
+        this.form = document.getElementById('plannerForm');
+        this.examInput = document.getElementById('examDate');
+        this.hoursInput = document.getElementById('dailyHours');
+        this.topicsInput = document.getElementById('topics');
+        this.outputContainer = document.getElementById('outputContainer');
+        this.timelineEl = document.getElementById('scheduleTimeline');
+        this.summaryText = document.getElementById('summaryText');
+        this.themeBtn = document.getElementById('themeToggleBtn');
+        this.resetBtn = document.getElementById('resetStorageBtn');
+      }
+
+      bindEvents() {
+        this.form.addEventListener('submit', (e) => this.handleFormSubmit(e));
+        this.themeBtn.addEventListener('click', () => this.toggleTheme());
+        this.resetBtn.addEventListener('click', () => this.resetStorage());
+
+        // Event Delegation for Filter Buttons
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => this.handleFilterChange(e));
+        });
+      }
+
+      toggleTheme() {
+        this.state.theme = this.state.theme === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('theme', this.state.theme);
+        this.applyTheme();
+      }
+
+      applyTheme() {
+        if (this.state.theme === 'dark') {
+          document.documentElement.classList.add('dark');
+          document.documentElement.classList.remove('light');
+        } else {
+          document.documentElement.classList.remove('dark');
+          document.documentElement.classList.add('light');
+        }
+      }
+
+      resetStorage() {
+        localStorage.removeItem('savedSchedule');
+        this.state.scheduleData = null;
+        this.outputContainer.classList.add('hidden');
+        alert("Saved plan data successfully cleared.");
+      }
+
+      handleFormSubmit(e) {
+        e.preventDefault();
+
+        const examDateVal = this.examInput.value;
+        const dailyHours = parseFloat(this.hoursInput.value);
+        const rawTopics = this.topicsInput.value.split('\n').filter(t => t.trim() !== '');
+
+        if (!examDateVal || rawTopics.length === 0) return;
+
+        const today = new Date();
+        const examDate = new Date(examDateVal);
+        const diffDays = Math.ceil((examDate - today) / (1000 * 60 * 60 * 24));
+
+        if (diffDays <= 0) {
+          alert("Selected exam date must be in the future!");
+          return;
+        }
+
+        const schedule = this.generateAlgorithmSchedule(diffDays, dailyHours, rawTopics);
+        this.state.scheduleData = schedule;
+        
+        // Save State
+        localStorage.setItem('savedSchedule', JSON.stringify(schedule));
+        this.renderSchedule(schedule);
+      }
+
+      /* Algorithmic Generation Logic */
+      generateAlgorithmSchedule(totalDays, dailyHours, topics) {
+        const weakTopics = topics.filter(t => t.toLowerCase().includes('[weak]'));
+        const normalTopics = topics.filter(t => !t.toLowerCase().includes('[weak]'));
+        const prioritized = [...weakTopics, ...normalTopics];
+
+        const revisionDaysCount = Math.max(1, Math.floor(totalDays * 0.2));
+        const studyDaysCount = totalDays - revisionDaysCount;
+        const list = [];
+
+        let topicIdx = 0;
+
+        for (let day = 1; day <= totalDays; day++) {
+          const currDate = new Date();
+          currDate.setDate(currDate.getDate() + day);
+          const dateString = currDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+          if (day <= studyDaysCount) {
+            const currentTopic = prioritized[topicIdx % prioritized.length];
+            const isWeak = currentTopic.toLowerCase().includes('[weak]');
+            topicIdx++;
+
+            list.push({
+              id: `day-${day}`,
+              day: day,
+              date: dateString,
+              type: isWeak ? 'weak' : 'normal',
+              tag: isWeak ? 'Priority: Weak Area' : 'Standard Learning',
+              badgeColor: isWeak ? 'bg-amber-500/10 text-amber-500 border-amber-500/20' : 'bg-indigo-500/10 text-indigo-500 border-indigo-500/20',
+              tasks: [
+                { title: "Active Recall", duration: "15 min", detail: "Quick self-quiz on yesterday's concepts." },
+                { title: "Deep Focus", duration: `${Math.round((dailyHours * 60 - 30) / 2)} min`, detail: `Study: ${currentTopic.replace(/\[weak\]/gi, '')}` },
+                { title: "Application", duration: `${Math.round((dailyHours * 60 - 30) / 2)} min`, detail: "Solve 5-10 practice problems." }
+              ]
+            });
+          } else {
+            list.push({
+              id: `day-${day}`,
+              day: day,
+              date: dateString,
+              type: 'revision',
+              tag: 'Final Mock & Consolidation',
+              badgeColor: 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20',
+              tasks: [
+                { title: "Timed Mock Exam", duration: `${Math.round(dailyHours * 30)} min`, detail: "Complete full practice test." },
+                { title: "Mistake Audit", duration: `${Math.round(dailyHours * 30)} min`, detail: "Review incorrect answers & weak notes." }
+              ]
+            });
+          }
+        }
+
+        return {
+          totalDays,
+          dailyHours,
+          studyDaysCount,
+          revisionDaysCount,
+          days: list
+        };
+      }
+
+      /* DOM Rendering with CSS Keyframes & Filtering */
+      renderSchedule(data) {
+        this.summaryText.innerText = `${data.totalDays} Total Days (${data.studyDaysCount} Study + ${data.revisionDaysCount} Revision) | ${data.dailyHours} hrs/day`;
+        
+        this.timelineEl.innerHTML = '';
+        const filteredDays = data.days.filter(d => {
+          if (this.state.currentFilter === 'all') return true;
+          return d.type === this.state.currentFilter;
+        });
+
+        filteredDays.forEach((item, index) => {
+          const card = document.createElement('div');
+          card.className = "glass-panel draggable-card p-5 rounded-2xl border space-y-3 fade-in-up";
+          card.style.animationDelay = `${index * 0.05}s`;
+          card.setAttribute('draggable', 'true');
+          card.setAttribute('data-id', item.id);
+
+          card.innerHTML = `
+            <div class="flex justify-between items-center border-b border-slate-200 dark:border-slate-800 pb-3">
+              <div class="flex items-center gap-3">
+                <span class="cursor-grab text-slate-400">⋮⋮</span>
+                <span class="font-extrabold text-indigo-500">Day ${item.day}</span>
+                <span class="text-xs text-slate-400 font-medium">${item.date}</span>
+              </div>
+              <span class="text-xs border px-3 py-1 rounded-full font-bold ${item.badgeColor}">${item.tag}</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              ${item.tasks.map(t => `
+                <div class="bg-slate-100 dark:bg-slate-900/60 p-3 rounded-xl border border-slate-200 dark:border-slate-800">
+                  <div class="flex justify-between text-xs font-bold text-slate-400 mb-1">
+                    <span>${t.title}</span>
+                    <span class="text-indigo-500">${t.duration}</span>
+                  </div>
+                  <p class="text-xs font-medium text-slate-700 dark:text-slate-300">${t.detail}</p>
+                </div>
+              `).join('')}
+            </div>
+          `;
+
+          this.timelineEl.appendChild(card);
+        });
+
+        this.attachDragAndDrop();
+        this.outputContainer.classList.remove('hidden');
+      }
+
+      /* Advanced HTML5 Drag and Drop API Engine */
+      attachDragAndDrop() {
+        const cards = document.querySelectorAll('.draggable-card');
+        const container = this.timelineEl;
+
+        cards.forEach(card => {
+          card.addEventListener('dragstart', () => card.classList.add('dragging'));
+          card.addEventListener('dragend', () => card.classList.remove('dragging'));
+        });
+
+        container.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          const afterElement = getDragAfterElement(container, e.clientY);
+          const draggable = document.querySelector('.dragging');
+          if (afterElement == null) {
+            container.appendChild(draggable);
+          } else {
+            container.insertBefore(draggable, afterElement);
+          }
+        });
+
+        function getDragAfterElement(container, y) {
+          const draggableElements = [...container.querySelectorAll('.draggable-card:not(.dragging)')];
+          return draggableElements.reduce((closest, child) => {
+            const box = child.getBoundingClientRect();
+            const offset = y - box.top - box.height / 2;
+            if (offset < 0 && offset > closest.offset) {
+              return { offset: offset, element: child };
+            } else {
+              return closest;
+            }
+          }, { offset: Number.NEGATIVE_INFINITY }).element;
+        }
+      }
+
+      handleFilterChange(e) {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-indigo-500 transition-all';
+        });
+        e.target.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition-all';
+
+        this.state.currentFilter = e.target.getAttribute('data-filter');
+        if (this.state.scheduleData) {
+          this.renderSchedule(this.state.scheduleData);
+        }
+      }
+    }
+
+    // App Initialization
+    document.addEventListener('DOMContentLoaded', () => {
+      new StudyPlannerApp();
+    });
+  </script>
+</body>
+</html>
